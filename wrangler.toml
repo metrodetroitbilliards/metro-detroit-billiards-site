@@ -1,0 +1,7 @@
+name = "metro-detroit-billiards"
+compatibility_date = "2026-07-25"
+pages_build_output_dir = "."
+
+[vars]
+PUBLIC_SITE_NAME = "Metro Detroit Billiards"
+SHEETS_MODE = "public"

@@ -1,0 +1,15 @@
+{
+  "name": "metro-detroit-billiards-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node server.mjs",
+    "pages:dev": "wrangler pages dev . --compatibility-date=2026-07-25 --port=8788",
+    "check": "node --check script.js && node --check server.mjs && node --check data/league-content.js && node --check data/public-export-schema.js && node --check functions/_shared/google-sheets.js && node --check functions/api/health.js && node --check functions/api/sources.js && node --check functions/api/schedule.js && node --check functions/api/standings.js && node --check functions/api/tournaments.js && node --check scripts/populate-public-export.mjs",
+    "export:populate": "node scripts/populate-public-export.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.25.0"
+  }
+}

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Metro Detroit Billiards</title>
+    <meta name="description" content="Metro Detroit Billiards league hub for schedules, standings, tournaments, rules, and joining a team.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Metro Detroit Billiards home">
+        <span class="brand-mark">MDB</span>
+        <span>Metro Detroit Billiards</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#schedule">Schedules</a>
+        <a href="#standings">Standings</a>
+        <a href="#tournaments">Tournaments</a>
+        <a href="#rules">Rules</a>
+        <a href="#join">Join</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <img src="assets/billiards-hero.png" alt="Pool tables under warm league-night lights" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">USAPL and BCAPL pool league in Metro Detroit</p>
+          <h1 id="hero-title">Metro Detroit Billiards</h1>
+          <p class="hero-copy">The player command center for weekly match info, standings, tournament paths, rules, and league sign-up.</p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button primary" href="#schedule">View Schedule</a>
+            <a class="button secondary" href="#join">Join a Team</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-actions" aria-label="Fast links">
+        <a href="#schedule">
+          <span class="action-label">Tonight</span>
+          <strong>Find your match</strong>
+          <small>Division schedule and location links</small>
+        </a>
+        <a href="#standings">
+          <span class="action-label">Rankings</span>
+          <strong>Check standings</strong>
+          <small>PPS, points, and qualification paths</small>
+        </a>
+        <a href="#rules">
+          <span class="action-label">Rules</span>
+          <strong>Know the format</strong>
+          <small>USAPL, BCAPL, makeups, dues</small>
+        </a>
+        <a href="#tournaments">
+          <span class="action-label">Events</span>
+          <strong>Earn your spot</strong>
+          <small>Top Shooter and Vegas Shootout</small>
+        </a>
+      </section>
+
+      <section id="schedule" class="section schedule-section">
+        <div class="section-heading">
+          <p class="eyebrow">League nights</p>
+          <h2>Schedules Built for Phones</h2>
+          <p>Players should see the next match first, then jump to their division without digging through old links.</p>
+        </div>
+        <div class="schedule-layout">
+          <article class="feature-panel">
+            <span class="panel-kicker">Live public export</span>
+            <h3>Upcoming matches</h3>
+            <p id="schedule-summary">Loading the sanitized schedule export.</p>
+            <dl class="compact-list">
+              <div>
+                <dt>Source</dt>
+                <dd>Website Export</dd>
+              </div>
+              <div>
+                <dt>Tab</dt>
+                <dd>PublicSchedule</dd>
+              </div>
+              <div>
+                <dt>Use</dt>
+                <dd>Mobile match cards</dd>
+              </div>
+            </dl>
+          </article>
+          <div class="data-panel" id="schedule-list" aria-label="Current schedule"></div>
+          <div class="division-tool" aria-label="Division format preview">
+            <div class="tab-list" role="tablist" aria-label="Division filters">
+              <button class="tab is-active" type="button" data-division="usapl">USAPL</button>
+              <button class="tab" type="button" data-division="bcapl">BCAPL</button>
+              <button class="tab" type="button" data-division="women">Women</button>
+            </div>
+            <div class="division-card">
+              <p class="panel-kicker" id="division-type">USAPL short races</p>
+              <h3 id="division-title">5-player team format</h3>
+              <p id="division-copy">Team standings are based on points per set, so bye weeks do not bury a team in the table.</p>
+              <ul id="division-points" class="check-list">
+                <li>Minimum 5 players, maximum 8 on a roster</li>
+                <li>2,375 team Fargo cap for 5-player teams</li>
+                <li>Weekly dues depend on single-play or double-play divisions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="standings" class="section standings-section">
+        <div class="section-heading">
+          <p class="eyebrow">Standings</p>
+          <h2>Make Rankings Easy to Scan</h2>
+          <p>The redesign should put league standings, team points, Top Shooter qualification, and Vegas qualification in one predictable place.</p>
+        </div>
+        <div class="stat-grid">
+          <article>
+            <strong>PPS</strong>
+            <span>USAPL standings</span>
+            <p>Explain points per set directly on the standings page so new players understand the table.</p>
+          </article>
+          <article>
+            <strong>2026</strong>
+            <span>Team points sheet</span>
+            <p>Drive has a USAPL Team Points workbook with 2025 and 2026 tabs.</p>
+          </article>
+          <article>
+            <strong>8 / 9 / 10</strong>
+            <span>Top Shooter tracks</span>
+            <p>Separate sheets exist for 8-Ball, 9-Ball, and 10-Ball Top Shooters.</p>
+          </article>
+        </div>
+        <div class="data-panel table-panel" id="standings-table" aria-label="Current standings"></div>
+      </section>
+
+      <section id="tournaments" class="section tournament-section">
+        <div class="section-heading">
+          <p class="eyebrow">Events</p>
+          <h2>Tournament Paths</h2>
+          <p>Players need a plain-English path from weekly league play to Top Shooter events and the Vegas Shootout.</p>
+        </div>
+        <div class="timeline" id="tournament-steps"></div>
+        <div class="event-grid" id="tournament-events" aria-label="Tournament events"></div>
+        <div class="data-panel table-panel" id="qualifier-table" aria-label="Top Shooter and Vegas qualifier names"></div>
+      </section>
+
+      <section id="rules" class="section rules-section">
+        <div class="section-heading">
+          <p class="eyebrow">Rules and dues</p>
+          <h2>Short Answers First</h2>
+          <p>The bylaws are valuable, but the site should surface the rules players ask about most often.</p>
+        </div>
+        <div class="rules-grid" id="rules-grid"></div>
+      </section>
+
+      <section id="join" class="section join-section">
+        <div class="join-panel">
+          <div>
+            <p class="eyebrow">New players and captains</p>
+            <h2>Join Metro Detroit Billiards</h2>
+            <p>New USAPL players get their first two sets free. New USAPL captains get their first four sets free.</p>
+          </div>
+          <div class="join-actions">
+            <a class="button primary" href="https://docs.google.com/forms/d/1cwp9NK9MIn2bcarEc7ll29bxhIMQfXNGb-TssymoEnY/viewform">League Sign-Up</a>
+            <a class="button secondary" href="mailto:metrodetroitbilliards@gmail.com">Email the League</a>
+          </div>
+        </div>
+        <div class="new-player-grid">
+          <article>
+            <h3>New player info</h3>
+            <p>Name, city, phone number, email if available, and any other league skill level or rating.</p>
+          </article>
+          <article>
+            <h3>Captain basics</h3>
+            <p>Use the FargoRate app and USAPL scoring app. Captains collect weekly dues and submit one team payment.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-section">
+        <div class="section-heading">
+          <p class="eyebrow">Contact</p>
+          <h2>Send the Right Question to the Right Place</h2>
+        </div>
+        <div class="contact-list" id="contact-list"></div>
+      </section>
+
+      <section id="sources" class="section sources-section">
+        <div class="section-heading">
+          <p class="eyebrow">App data</p>
+          <h2>Ready for Live Sources</h2>
+          <p>The first custom app shell separates the display from the league data, so schedules and standings can later come from Google Sheets instead of hard-coded page content.</p>
+        </div>
+        <div class="api-status" id="api-status">
+          <span>Static preview</span>
+          <strong>Using local fallback data</strong>
+        </div>
+        <div class="source-map" id="source-map"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Metro Detroit Billiards</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
