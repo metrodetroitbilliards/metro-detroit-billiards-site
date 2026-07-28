@@ -590,6 +590,73 @@ h3 {
   margin: 0;
 }
 
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: var(--ink);
+}
+
+.policy-page {
+  min-height: 100vh;
+}
+
+.policy-page h1 {
+  max-width: 14ch;
+  font-size: clamp(44px, 8vw, 82px);
+}
+
+.policy-main {
+  width: min(980px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 72px) 0;
+}
+
+.policy-hero {
+  padding: clamp(24px, 5vw, 48px) 0;
+}
+
+.policy-hero p:not(.eyebrow),
+.policy-panel p,
+.policy-panel li {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.policy-updated {
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.policy-panel {
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.policy-panel h2 {
+  margin-top: 30px;
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+.policy-panel h2:first-child {
+  margin-top: 0;
+}
+
+.policy-panel a {
+  color: var(--amber);
+}
+
 @media (max-width: 900px) {
   .nav-toggle {
     display: inline-block;
@@ -610,6 +677,16 @@ h3 {
 
   .site-nav.is-open {
     display: flex;
+  }
+
+  .policy-nav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    background: transparent;
+    border-bottom: 0;
   }
 
   .site-nav a {
