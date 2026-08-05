@@ -274,7 +274,8 @@ h3 {
 
 .schedule-section,
 .tournament-section,
-.contact-section {
+.contact-section,
+.parent-league-section {
   background: #0f1516;
 }
 
@@ -299,6 +300,8 @@ h3 {
 .new-player-grid article,
 .contact-list article,
 .source-map article,
+.parent-resource-grid article,
+.championship-card,
 .quick-actions a {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -472,7 +475,8 @@ h3 {
 .rules-grid,
 .new-player-grid,
 .contact-list,
-.source-map {
+.source-map,
+.parent-resource-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
@@ -491,7 +495,8 @@ h3 {
 .rules-grid article,
 .new-player-grid article,
 .contact-list article,
-.source-map article {
+.source-map article,
+.parent-resource-grid article {
   padding: 22px;
 }
 
@@ -528,6 +533,65 @@ h3 {
   border-radius: 50%;
   background: var(--felt);
   font-weight: 900;
+}
+
+.championship-layout {
+  margin-top: 18px;
+}
+
+.championship-card {
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 4vw, 34px);
+  background:
+    linear-gradient(135deg, rgba(12, 107, 74, 0.28), rgba(182, 64, 54, 0.12)),
+    var(--panel);
+}
+
+.championship-card h3 {
+  font-size: clamp(24px, 4vw, 38px);
+}
+
+.event-lede {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.event-date-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+
+.event-date-list div {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.event-date-list dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.event-date-list dd {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.text-link {
+  color: var(--amber);
+  font-weight: 800;
 }
 
 .join-panel {
@@ -710,10 +774,12 @@ h3 {
   .schedule-layout,
   .stat-grid,
   .timeline,
+  .event-date-list,
   .event-grid,
   .rules-grid,
   .contact-list,
   .source-map,
+  .parent-resource-grid,
   .join-panel {
     grid-template-columns: 1fr;
   }

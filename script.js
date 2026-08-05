@@ -1,4 +1,4 @@
-import { contacts, divisions, rules, sourceMap, tournamentSteps } from "./data/league-content.js";
+import { championshipSeries, contacts, divisions, parentLeagueLinks, rules, sourceMap, tournamentSteps } from "./data/league-content.js";
 
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
@@ -55,6 +55,16 @@ function createElement(tag, className, text) {
     element.textContent = text;
   }
   return element;
+}
+
+function createLink(className, text, href) {
+  const link = createElement("a", className, text);
+  link.href = href;
+  if (href.startsWith("http")) {
+    link.rel = "noopener";
+    link.target = "_blank";
+  }
+  return link;
 }
 
 function valueOrFallback(value, fallback = "TBA") {
@@ -252,6 +262,61 @@ function renderTournamentSteps() {
   );
 }
 
+function renderChampionshipSeries() {
+  const target = document.querySelector("#championship-series");
+  if (!target) {
+    return;
+  }
+
+  const dates = createElement("dl", "event-date-list");
+  championshipSeries.importantDates.forEach((item) => {
+    const row = createElement("div");
+    row.append(createElement("dt", null, item.label), createElement("dd", null, item.date));
+    dates.append(row);
+  });
+
+  const facts = createElement("ul", "check-list");
+  championshipSeries.facts.forEach((fact) => facts.append(createElement("li", null, fact)));
+
+  const actions = createElement("div", "link-row");
+  actions.append(
+    createLink("button primary", "Register Online", championshipSeries.registrationUrl),
+    createLink("button secondary", "Event Page", championshipSeries.sourceUrl),
+    createLink("button secondary", "Player Guide", championshipSeries.guideUrl)
+  );
+
+  const article = createElement("article", "championship-card");
+  article.append(
+    createElement("span", "panel-kicker", "Parent league event"),
+    createElement("h3", null, championshipSeries.title),
+    createElement("p", "event-lede", `${championshipSeries.location} - ${championshipSeries.dates}`),
+    createElement("p", "meta-line", championshipSeries.eligibility),
+    dates,
+    facts,
+    actions
+  );
+  target.replaceChildren(article);
+}
+
+function renderParentLeagueLinks() {
+  const target = document.querySelector("#parent-league-links");
+  if (!target) {
+    return;
+  }
+
+  target.replaceChildren(
+    ...parentLeagueLinks.map((item) => {
+      const article = createElement("article");
+      article.append(
+        createElement("h3", null, item.title),
+        createElement("p", null, item.copy),
+        createLink("text-link", item.label, item.url)
+      );
+      return article;
+    })
+  );
+}
+
 function renderRules() {
   const target = document.querySelector("#rules-grid");
   if (!target) {
@@ -293,5 +358,7 @@ loadApiJson("/api/tournaments").then((data) => {
 });
 renderSourceMap();
 renderTournamentSteps();
+renderChampionshipSeries();
+renderParentLeagueLinks();
 renderRules();
 renderContacts();
