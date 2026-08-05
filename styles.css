@@ -203,6 +203,10 @@ h3 {
   gap: 12px;
 }
 
+.secondary-actions {
+  margin-top: 12px;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -655,6 +659,15 @@ h3 {
 
 .policy-panel a {
   color: var(--amber);
+}
+
+.sms-cta {
+  padding: 18px;
+  border: 1px solid rgba(220, 166, 74, 0.42);
+  border-radius: 8px;
+  background: rgba(220, 166, 74, 0.08);
+  color: var(--ink);
+  font-size: 18px;
 }
 
 @media (max-width: 900px) {
